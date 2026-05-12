@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Product Manager{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0d0f;
+            --surface: #16161a;
+            --surface-2: #1e1e24;
+            --border: #2a2a35;
+            --accent: #c8ff00;
+            --accent-dim: rgba(200,255,0,0.1);
+            --text: #e8e8f0;
+            --text-muted: #7a7a90;
+            --danger: #ff4d6d;
+            --danger-dim: rgba(255,77,109,0.12);
+            --success: #00e5a0;
+            --success-dim: rgba(0,229,160,0.1);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        /* Nav */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo {
+            width: 32px; height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 700; color: #000;
+        }
+        .nav-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.15rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-link {
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.15s;
+        }
+        .nav-link:hover { background: var(--surface-2); color: var(--text); }
+        .nav-link.active { background: var(--accent-dim); color: var(--accent); }
+        /* Main */
+        main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+        /* Messages */
+        .messages { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 8px; }
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideIn 0.3s ease;
+        }
+        .message.success { background: var(--success-dim); color: var(--success); border: 1px solid rgba(0,229,160,0.2); }
+        .message.error { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(255,77,109,0.2); }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: 7px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+            cursor: pointer; border: none; text-decoration: none;
+            transition: all 0.15s; white-space: nowrap;
+        }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { background: #d9ff1a; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(200,255,0,0.3); }
+        .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+        .btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: var(--text-muted); }
+        .btn-danger { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(255,77,109,0.25); }
+        .btn-danger:hover { background: rgba(255,77,109,0.2); }
+        .btn-edit { background: rgba(100,180,255,0.1); color: #64b4ff; border: 1px solid rgba(100,180,255,0.2); }
+        .btn-edit:hover { background: rgba(100,180,255,0.18); }
+        .btn-sm { padding: 5px 11px; font-size: 0.8125rem; }
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        {% block extra_styles %}{% endblock %}
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-brand">
+            <div class="nav-logo">P</div>
+            <span class="nav-title">ProductManager</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link {% block nav_home %}{% endblock %}">Products</a>
+            <a href="/api/docs/" class="nav-link" target="_blank">API Docs</a>
+            <a href="/admin/" class="nav-link" target="_blank">Admin</a>
+        </div>
+    </nav>
+    <main>
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {% if message.tags == 'success' %}✓{% else %}⚠{% endif %}
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
